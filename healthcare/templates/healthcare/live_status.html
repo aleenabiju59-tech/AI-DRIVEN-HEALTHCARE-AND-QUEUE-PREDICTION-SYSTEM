@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Queue - Dr. {{ doctor.user.get_full_name }}</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        body { background-color: #f8f9fa; padding-top: 20px; }
+        .queue-card { border: none; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .serving-now { background: linear-gradient(135deg, #28a745 0%, #218838 100%); color: white; border-radius: 15px; }
+        .token-circle { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem; }
+        .token-list-item { background: white; margin-bottom: 10px; padding: 15px; border-radius: 10px; transition: 0.3s; }
+        .is-serving-row { border-left: 5px solid #28a745; background-color: #e9f7ef; }
+        .pulse { animation: pulse-red 2s infinite; }
+        @keyframes pulse-red { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="mb-4">
+            <a href="{% url 'healthcare:user_dashboard' %}" class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <div class="card queue-card mb-4">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h3 class="mb-0">Live Consultation Status</h3>
+                <p class="mb-0 opacity-75">Dr. {{ doctor.user.get_full_name }} ({{ doctor.department.name }})</p>
+            </div>
+            
+            <div class="card-body">
+                {% if current_serving %}
+                <div class="serving-now p-4 mb-4 shadow text-center">
+                    <h5 class="text-uppercase small">Now Serving</h5>
+                    <div class="display-3 font-weight-bold">Token #{{ current_serving.token_number }}</div>
+                    <p class="mb-0 mt-2"><i class="fas fa-broadcast-tower pulse"></i> Consultation in progress...</p>
+                </div>
+                {% else %}
+                <div class="alert alert-info text-center">
+                    <i class="fas fa-info-circle"></i> The doctor is not currently serving a patient.
+                </div>
+                {% endif %}
+
+                <hr>
+
+                <h5 class="mb-3">Waiting List - {{ today|date:"M d, Y" }}</h5>
+                <div class="queue-list">
+                    {% for app in queue %}
+                    <div class="token-list-item d-flex align-items-center justify-content-between shadow-sm {% if app.is_serving %}is-serving-row{% endif %}">
+                        <div class="d-flex align-items-center">
+                            <div class="token-circle {% if app.is_serving %}bg-success text-white{% else %}bg-light text-primary{% endif %} mr-3">
+                                {{ app.token_number }}
+                            </div>
+                            <div>
+                                <h6 class="mb-0">
+                                    {% if app.patient.user == request.user %}
+                                        <strong>YOU</strong>
+                                    {% else %}
+                                        Patient ({{ app.patient.user.first_name }})
+                                    {% endif %}
+                                </h6>
+                                <small class="text-muted text-uppercase">{{ app.priority }} Priority</small>
+                            </div>
+                        </div>
+                        <div>
+                            {% if app.is_serving %}
+                                <span class="badge badge-success px-3 py-2">INSIDE</span>
+                            {% else %}
+                                <span class="badge badge-light border text-muted px-3 py-2">WAITING</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p class="text-center text-muted py-4">No patients in the queue for today.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

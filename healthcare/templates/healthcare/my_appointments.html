@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+  <link rel="shortcut icon" href="/static/images/favicon.png" type="">
+
+  <title> Orthoc - My Appointments </title>
+
+  <!-- bootstrap core css -->
+  <link rel="stylesheet" type="text/css" href="/static/css/bootstrap.css" />
+
+  <!-- fonts style -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- font awesome style -->
+  <link href="/static/css/font-awesome.min.css" rel="stylesheet" />
+
+  <!-- Custom styles for this template -->
+  <link href="/static/css/style.css" rel="stylesheet" />
+  <!-- responsive style -->
+  <link href="/static/css/responsive.css" rel="stylesheet" />
+
+  <style>
+    .appointments_section {
+      padding: 40px 0;
+      background: #f8f9fa;
+      min-height: 100vh;
+    }
+    .appointments_container {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    }
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    .page-header h2 {
+      color: #333;
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .filter-section {
+      margin-bottom: 20px;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 10px;
+    }
+    .filter-select {
+      padding: 8px 15px;
+      border: 2px solid #e1e1e1;
+      border-radius: 5px;
+      margin-right: 10px;
+    }
+    .appointment-card {
+      background: white;
+      border: 1px solid #e1e1e1;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 15px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .appointment-card:hover {
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transform: translateY(-2px);
+    }
+    .appointment-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+    }
+    .appointment-card.pending::before {
+      background: #ffc107;
+    }
+    .appointment-card.confirmed::before {
+      background: #28a745;
+    }
+    .appointment-card.completed::before {
+      background: #17a2b8;
+    }
+    .appointment-card.cancelled::before {
+      background: #dc3545;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .status-pending {
+      background: #fff3cd;
+      color: #856404;
+    }
+    .status-confirmed {
+      background: #d4edda;
+      color: #155724;
+    }
+    .status-completed {
+      background: #d1ecf1;
+      color: #0c5460;
+    }
+    .status-cancelled {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    .priority-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-left: 10px;
+    }
+    .priority-emergency {
+      background: #dc3545;
+      color: white;
+    }
+    .priority-urgent {
+      background: #fd7e14;
+      color: white;
+    }
+    .priority-regular {
+      background: #28a745;
+      color: white;
+    }
+    .doctor-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .doctor-specialization {
+      color: #667eea;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .appointment-detail {
+      margin: 10px 0;
+      color: #555;
+    }
+    .appointment-detail i {
+      width: 25px;
+      color: #667eea;
+    }
+    .token-number {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 5px;
+      display: inline-block;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    .btn-cancel {
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-cancel:hover {
+      background: #c82333;
+      color: white;
+      text-decoration: none;
+    }
+    .btn-view {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-view:hover {
+      background: #5a67d8;
+      color: white;
+      text-decoration: none;
+    }
+    .no-appointments {
+      text-align: center;
+      padding: 50px;
+      color: #666;
+    }
+    .no-appointments i {
+      font-size: 60px;
+      color: #ddd;
+      margin-bottom: 20px;
+    }
+    .info-box {
+      background: #e8f0fe;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-left: 4px solid #667eea;
+    }
+    .info-box i {
+      color: #667eea;
+      margin-right: 10px;
+    }
+    .priority-info {
+      display: flex;
+      gap: 15px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .priority-sample {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+    }
+    .priority-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .dot-emergency {
+      background: #dc3545;
+    }
+    .dot-urgent {
+      background: #fd7e14;
+    }
+    .dot-regular {
+      background: #28a745;
+    }
+    .btn-feedback {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    margin-right: 5px;
+}
+.btn-feedback:hover {
+    background: #218838;
+    color: white;
+    text-decoration: none;
+}
+.btn-edit-feedback {
+    background: #ffc107;
+    color: #333;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    margin-right: 5px;
+}
+.btn-edit-feedback:hover {
+    background: #e0a800;
+    color: #333;
+    text-decoration: none;
+}
+  </style>
+</head>
+
+<body>
+
+  <div class="hero_area">
+    <div class="hero_bg_box">
+      <img src="/static/images/hero-bg.png" alt="">
+    </div>
+
+    <!-- header section -->
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="{% url 'healthcare:index' %}">
+            <span>
+              Orthoc
+            </span>
+          </a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+            <span class=""></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'healthcare:index' %}">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'healthcare:user_dashboard' %}">Dashboard</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'healthcare:book_appointment' %}">Book Appointment</a>
+              </li>
+              <li class="nav-item active">
+                <a class="nav-link" href="{% url 'healthcare:my_appointments' %}">My Appointments</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'healthcare:profile' %}">Profile</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'healthcare:logout' %}">Logout ({{ user.username }})</a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <!-- end header section -->
+
+    <!-- Messages section -->
+    {% if messages %}
+    <div class="container mt-3">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- appointments section -->
+    <section class="appointments_section">
+      <div class="container">
+        <div class="appointments_container">
+          <div class="page-header">
+            <h2>My Appointments</h2>
+            <a href="{% url 'healthcare:book_appointment' %}" class="btn-view">
+              <i class="fa fa-plus"></i> Book New
+            </a>
+          </div>
+
+          <!-- Priority Information Box -->
+          <div class="info-box">
+            <i class="fa fa-info-circle"></i>
+            <strong>Token Priority System:</strong> Appointments are automatically prioritized based on urgency.
+            <div class="priority-info">
+              <span class="priority-sample">
+                <span class="priority-dot dot-emergency"></span> Emergency (Highest Priority)
+              </span>
+              <span class="priority-sample">
+                <span class="priority-dot dot-urgent"></span> Urgent
+              </span>
+              <span class="priority-sample">
+                <span class="priority-dot dot-regular"></span> Regular
+              </span>
+              <span class="priority-sample">
+                <i class="fa fa-arrow-up" style="color: #667eea;"></i> Token numbers auto-adjust
+              </span>
+            </div>
+          </div>
+
+          <!-- Filter Section -->
+          <div class="filter-section">
+            <form method="get" class="form-inline">
+              <select name="status" class="filter-select" onchange="this.form.submit()">
+                <option value="all" {% if current_filter == 'all' %}selected{% endif %}>All Appointments</option>
+                <option value="pending" {% if current_filter == 'pending' %}selected{% endif %}>Pending</option>
+                <option value="confirmed" {% if current_filter == 'confirmed' %}selected{% endif %}>Confirmed</option>
+                <option value="completed" {% if current_filter == 'completed' %}selected{% endif %}>Completed</option>
+                <option value="cancelled" {% if current_filter == 'cancelled' %}selected{% endif %}>Cancelled</option>
+              </select>
+              <select name="priority" class="filter-select" onchange="this.form.submit()">
+                <option value="all" {% if priority_filter == 'all' %}selected{% endif %}>All Priorities</option>
+                <option value="emergency" {% if priority_filter == 'emergency' %}selected{% endif %}>Emergency</option>
+                <option value="urgent" {% if priority_filter == 'urgent' %}selected{% endif %}>Urgent</option>
+                <option value="regular" {% if priority_filter == 'regular' %}selected{% endif %}>Regular</option>
+              </select>
+              <input type="text" name="search" class="filter-select" placeholder="Search by doctor name" value="{{ search_query }}">
+              <button type="submit" class="btn-view" style="padding: 8px 15px;">Filter</button>
+            </form>
+          </div>
+
+          <!-- Appointments List -->
+          {% if appointments %}
+            {% for appointment in appointments %}
+            <div class="appointment-card {{ appointment.status }}">
+              <div class="row">
+                <div class="col-md-8">
+                  <div class="doctor-name">
+                    Dr. {{ appointment.doctor.user.get_full_name }}
+                    
+                    <!-- Priority Badge -->
+                    {% if appointment.priority == 'emergency' %}
+                      <span class="priority-badge priority-emergency">
+                        <i class="fa fa-ambulance"></i> EMERGENCY
+                      </span>
+                    {% elif appointment.priority == 'urgent' %}
+                      <span class="priority-badge priority-urgent">
+                        <i class="fa fa-exclamation-triangle"></i> URGENT
+                      </span>
+                    {% else %}
+                      <span class="priority-badge priority-regular">
+                        <i class="fa fa-check-circle"></i> REGULAR
+                      </span>
+                    {% endif %}
+                  </div>
+                  
+                  <div class="doctor-specialization">
+                    {{ appointment.doctor.department.name }}
+                  </div>
+                  
+                  <div class="appointment-detail">
+                    <i class="fa fa-calendar"></i> Date: {{ appointment.appointment_date }}
+                  </div>
+                  <div class="appointment-detail">
+                    <i class="fa fa-clock-o"></i> Time: {{ appointment.appointment_time|default:"To be assigned" }}
+                  </div>
+                  {% if appointment.slot_number %}
+                  <div class="appointment-detail">
+                    <i class="fa fa-hashtag"></i> Slot Number: {{ appointment.slot_number }}
+                  </div>
+                  {% endif %}
+                  <div class="appointment-detail">
+                    <i class="fa fa-stethoscope"></i> Symptoms: {{ appointment.symptoms|truncatechars:100 }}
+                  </div>
+                  
+                  <div class="token-number">
+                    Token #{{ appointment.token_number }}
+                  </div>
+                </div>
+                
+                <div class="col-md-4 text-right">
+    <span class="status-badge status-{{ appointment.status }}">
+        {{ appointment.status|upper }}
+    </span>
+    
+    <div class="mt-3">
+        <!-- Cancel button for pending/confirmed appointments -->
+        {% if appointment.status == 'pending' or appointment.status == 'confirmed' %}
+        <a href="{% url 'healthcare:cancel_appointment' appointment.id %}" 
+           class="btn-cancel"
+           onclick="return confirm('Are you sure you want to cancel this appointment?')">
+            <i class="fa fa-times"></i> Cancel
+        </a>
+        {% endif %}
+        
+        <!-- Feedback buttons for completed appointments -->
+        {% if appointment.status == 'completed' %}
+            {% if appointment.feedback %}
+                <a href="{% url 'healthcare:edit_feedback' appointment.feedback.id %}" class="btn-view" style="background: #ffc107; color: #333; margin-right: 5px;">
+                    <i class="fa fa-edit"></i> Edit Feedback
+                </a>
+            {% else %}
+                <a href="{% url 'healthcare:give_feedback' appointment.id %}" class="btn-view" style="background: #28a745;">
+                    <i class="fa fa-star"></i> Give Feedback
+                </a>
+            {% endif %}
+        {% endif %}
+        
+        <!-- View Notes button -->
+        {% if appointment.notes %}
+        <button class="btn-view mt-2" onclick="showNotes('{{ appointment.notes|escapejs }}')" style="margin-top: 5px !important;">
+            <i class="fa fa-file-text"></i> View Notes
+        </button>
+        {% endif %}
+    </div>
+</div>
+              </div>
+            </div>
+            {% endfor %}
+          {% else %}
+            <div class="no-appointments">
+              <i class="fa fa-calendar-times-o"></i>
+              <h4>No Appointments Found</h4>
+              <p>You haven't booked any appointments yet.</p>
+              <a href="{% url 'healthcare:book_appointment' %}" class="btn-view mt-3">
+                Book Your First Appointment
+              </a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+    <!-- end appointments section -->
+  </div>
+
+  <!-- Notes Modal -->
+  <div class="modal fade" id="notesModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Doctor's Notes</h5>
+          <button type="button" class="close" data-dismiss="modal">
+            <span>&times;</span>
+          </button>
+        </div>
+        <div class="modal-body" id="notesContent">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- In my_appointments.html, add this button for completed appointments -->
+{% if appointment.status == 'completed' %}
+    {% if appointment.feedback %}
+        <a href="{% url 'healthcare:edit_feedback' appointment.feedback.id %}" class="btn-action btn-info btn-sm">
+            <i class="fa fa-edit"></i> Edit Feedback
+        </a>
+    {% else %}
+        <a href="{% url 'healthcare:give_feedback' appointment.id %}" class="btn-action btn-success btn-sm">
+            <i class="fa fa-star"></i> Give Feedback
+        </a>
+    {% endif %}
+{% endif %}
+
+  <!-- footer section -->
+  <footer class="footer_section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 col-lg-3 footer_col">
+          <div class="footer_contact">
+            <h4>Reach at..</h4>
+            <div class="contact_link_box">
+              <a href="">
+                <i class="fa fa-map-marker"></i>
+                <span>123 Healthcare Ave, Medical District</span>
+              </a>
+              <a href="">
+                <i class="fa fa-phone"></i>
+                <span>Call +01 1234567890</span>
+              </a>
+              <a href="">
+                <i class="fa fa-envelope"></i>
+                <span>info@orthoc.com</span>
+              </a>
+            </div>
+          </div>
+          <div class="footer_social">
+            <a href=""><i class="fa fa-facebook"></i></a>
+            <a href=""><i class="fa fa-twitter"></i></a>
+            <a href=""><i class="fa fa-linkedin"></i></a>
+            <a href=""><i class="fa fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 footer_col">
+          <div class="footer_detail">
+            <h4>About</h4>
+            <p>Orthoc Healthcare provides quality healthcare services with easy online appointment booking and slot management system.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-2 mx-auto footer_col">
+          <div class="footer_link_box">
+            <h4>Links</h4>
+            <div class="footer_links">
+              <a href="{% url 'healthcare:index' %}">Home</a>
+              <a href="#about">About</a>
+              <a href="#departments">Departments</a>
+              <a href="#doctors">Doctors</a>
+              <a href="#contact">Contact Us</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 footer_col">
+          <h4>Newsletter</h4>
+          <form action="#">
+            {% csrf_token %}
+            <input type="email" placeholder="Enter email" />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-info">
+        <p>&copy; <span id="displayYear"></span> All Rights Reserved By Orthoc Healthcare System</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- jQery -->
+  <script src="/static/js/jquery-3.4.1.min.js"></script>
+  <!-- popper js -->
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+  <!-- bootstrap js -->
+  <script src="/static/js/bootstrap.js"></script>
+  <!-- custom js -->
+  <script src="/static/js/custom.js"></script>
+
+  <script>
+    // Auto close alerts after 5 seconds
+    setTimeout(function() {
+      $('.alert').alert('close');
+    }, 5000);
+
+    // Show notes in modal
+    function showNotes(notes) {
+      document.getElementById('notesContent').innerHTML = notes;
+      $('#notesModal').modal('show');
+    }
+  </script>
+</body>
+
+</html>

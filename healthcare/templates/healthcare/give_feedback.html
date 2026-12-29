@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+  <link rel="shortcut icon" href="/static/images/favicon.png" type="">
+
+  <title> Orthoc - Give Feedback </title>
+
+  <!-- bootstrap core css -->
+  <link rel="stylesheet" type="text/css" href="/static/css/bootstrap.css" />
+
+  <!-- fonts style -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- font awesome style -->
+  <link href="/static/css/font-awesome.min.css" rel="stylesheet" />
+
+  <!-- Custom styles for this template -->
+  <link href="/static/css/style.css" rel="stylesheet" />
+  <!-- responsive style -->
+  <link href="/static/css/responsive.css" rel="stylesheet" />
+
+  <style>
+    .feedback_section {
+      padding: 40px 0;
+      background: #f8f9fa;
+      min-height: 100vh;
+    }
+    .feedback_container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .feedback_header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .feedback_header h2 {
+      color: #333;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .feedback_header p {
+      color: #666;
+      font-size: 16px;
+    }
+    .appointment-info {
+      background: #f0f7ff;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      border-left: 4px solid #667eea;
+    }
+    .rating-container {
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .rating-container input {
+      display: none;
+    }
+    .rating-container label {
+      font-size: 40px;
+      color: #ddd;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .rating-container label:hover,
+    .rating-container label:hover ~ label,
+    .rating-container input:checked ~ label {
+      color: #ffc107;
+    }
+    .rating-container label:hover {
+      transform: scale(1.1);
+    }
+    .rating-text {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 18px;
+      color: #666;
+    }
+    .form-group {
+      margin-bottom: 25px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #555;
+      font-weight: 600;
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e1e1e1;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+    .form-control:focus {
+      border-color: #667eea;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+    }
+    textarea.form-control {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .checkbox-group input {
+      width: 20px;
+      height: 20px;
+    }
+    .btn-submit {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      width: 100%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(102,126,234,0.4);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero_area">
+    <div class="hero_bg_box">
+      <img src="/static/images/hero-bg.png" alt="">
+    </div>
+
+    <!-- header section -->
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="{% url 'healthcare:index' %}">
+            <span>
+              Orthoc
+            </span>
+          </a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+            <span class=""></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'healthcare:index' %}">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'healthcare:user_dashboard' %}">Dashboard</a>
+              </li>
+              <li class="nav-item active">
+                <a class="nav-link" href="{% url 'healthcare:my_appointments' %}">Appointments</a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <!-- end header section -->
+
+    <!-- Messages section -->
+    {% if messages %}
+    <div class="container mt-3">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- feedback section -->
+    <section class="feedback_section">
+      <div class="container">
+        <div class="feedback_container">
+          <div class="feedback_header">
+            <h2>Give Feedback</h2>
+            <p>Share your experience with Dr. {{ appointment.doctor.user.get_full_name }}</p>
+          </div>
+
+          <!-- Appointment Info -->
+          <div class="appointment-info">
+            <div class="row">
+              <div class="col-md-6">
+                <p><strong>Doctor:</strong> Dr. {{ appointment.doctor.user.get_full_name }}</p>
+                <p><strong>Department:</strong> {{ appointment.doctor.department.name }}</p>
+                <p><strong>Date:</strong> {{ appointment.appointment_date }}</p>
+              </div>
+              <div class="col-md-6">
+                <p><strong>Token:</strong> #{{ appointment.token_number }}</p>
+                <p><strong>Time:</strong> {{ appointment.appointment_time }}</p>
+                <p><strong>Status:</strong> <span class="badge badge-success">Completed</span></p>
+              </div>
+            </div>
+          </div>
+
+          <form method="post" action="{% url 'healthcare:give_feedback' appointment.id %}">
+            {% csrf_token %}
+
+            <!-- Rating Stars -->
+            <div class="form-group">
+              <label>Your Rating *</label>
+              <div class="rating-container">
+                <input type="radio" name="rating" id="star5" value="5"><label for="star5">★</label>
+                <input type="radio" name="rating" id="star4" value="4"><label for="star4">★</label>
+                <input type="radio" name="rating" id="star3" value="3"><label for="star3">★</label>
+                <input type="radio" name="rating" id="star2" value="2"><label for="star2">★</label>
+                <input type="radio" name="rating" id="star1" value="1"><label for="star1">★</label>
+              </div>
+              <div class="rating-text" id="ratingText">Select your rating</div>
+            </div>
+
+            <!-- Comment -->
+            <div class="form-group">
+              <label for="comment">Your Feedback *</label>
+              <textarea class="form-control" id="comment" name="comment" rows="5" required
+                        placeholder="Please share your experience with the doctor..."></textarea>
+            </div>
+
+            <!-- Anonymous Option -->
+            <div class="form-group">
+              <div class="checkbox-group">
+                <input type="checkbox" id="is_anonymous" name="is_anonymous">
+                <label for="is_anonymous">Submit anonymously (your name won't be shown to the doctor)</label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Submit Feedback</button>
+          </form>
+
+          <div class="text-center mt-4">
+            <a href="{% url 'healthcare:my_appointments' %}" class="text-muted">
+              <i class="fa fa-arrow-left"></i> Back to Appointments
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end feedback section -->
+  </div>
+
+  <!-- footer section -->
+  <footer class="footer_section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 col-lg-3 footer_col">
+          <div class="footer_contact">
+            <h4>Reach at..</h4>
+            <div class="contact_link_box">
+              <a href="">
+                <i class="fa fa-map-marker"></i>
+                <span>123 Healthcare Ave, Medical District</span>
+              </a>
+              <a href="">
+                <i class="fa fa-phone"></i>
+                <span>Call +01 1234567890</span>
+              </a>
+              <a href="">
+                <i class="fa fa-envelope"></i>
+                <span>info@orthoc.com</span>
+              </a>
+            </div>
+          </div>
+          <div class="footer_social">
+            <a href=""><i class="fa fa-facebook"></i></a>
+            <a href=""><i class="fa fa-twitter"></i></a>
+            <a href=""><i class="fa fa-linkedin"></i></a>
+            <a href=""><i class="fa fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 footer_col">
+          <div class="footer_detail">
+            <h4>About</h4>
+            <p>Orthoc Healthcare provides quality healthcare services with easy online appointment booking and slot management system.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-2 mx-auto footer_col">
+          <div class="footer_link_box">
+            <h4>Links</h4>
+            <div class="footer_links">
+              <a href="{% url 'healthcare:index' %}">Home</a>
+              <a href="#about">About</a>
+              <a href="#departments">Departments</a>
+              <a href="#doctors">Doctors</a>
+              <a href="#contact">Contact Us</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 footer_col">
+          <h4>Newsletter</h4>
+          <form action="#">
+            {% csrf_token %}
+            <input type="email" placeholder="Enter email" />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-info">
+        <p>&copy; <span id="displayYear"></span> All Rights Reserved By Orthoc Healthcare System</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/static/js/jquery-3.4.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+  <script src="/static/js/bootstrap.js"></script>
+
+  <script>
+    // Rating text update
+    const ratingInputs = document.querySelectorAll('input[name="rating"]');
+    const ratingText = document.getElementById('ratingText');
+    
+    ratingInputs.forEach(input => {
+      input.addEventListener('change', function() {
+        const value = this.value;
+        const texts = {
+          5: 'Excellent! You had a great experience.',
+          4: 'Very Good! You were satisfied with the service.',
+          3: 'Good. It was an average experience.',
+          2: 'Fair. There is room for improvement.',
+          1: 'Poor. Your experience was not satisfactory.'
+        };
+        ratingText.textContent = texts[value];
+      });
+    });
+
+    // Auto close alerts
+    setTimeout(function() {
+      $('.alert').alert('close');
+    }, 5000);
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+  <link rel="shortcut icon" href="/static/images/favicon.png" type="">
+
+  <title> Orthoc - Assign Time Slot </title>
+
+  <!-- bootstrap core css -->
+  <link rel="stylesheet" type="text/css" href="/static/css/bootstrap.css" />
+
+  <!-- fonts style -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- font awesome style -->
+  <link href="/static/css/font-awesome.min.css" rel="stylesheet" />
+
+  <!-- Custom styles for this template -->
+  <link href="/static/css/style.css" rel="stylesheet" />
+  <!-- responsive style -->
+  <link href="/static/css/responsive.css" rel="stylesheet" />
+
+  <style>
+    .assign_section {
+      padding: 40px 0;
+      background: #f4f6f9;
+      min-height: 100vh;
+    }
+    .assign_container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .assign_header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .assign_header h2 {
+      color: #2c3e50;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .assign_header p {
+      color: #7f8c8d;
+      font-size: 16px;
+    }
+    .appointment-info {
+      background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+      color: white;
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+    }
+    .info-row {
+      display: flex;
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    .info-row:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .info-label {
+      width: 120px;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+    .info-value {
+      flex: 1;
+      font-weight: 500;
+    }
+    .form-group {
+      margin-bottom: 25px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #2c3e50;
+      font-weight: 600;
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e1e1e1;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+    .form-control:focus {
+      border-color: #3498db;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(52,152,219,0.1);
+    }
+    .time-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .time-slot-btn {
+      padding: 10px;
+      text-align: center;
+      border: 2px solid #e1e1e1;
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .time-slot-btn:hover {
+      border-color: #3498db;
+      background: #f0f7ff;
+    }
+    .time-slot-btn.selected {
+      background: #3498db;
+      color: white;
+      border-color: #3498db;
+    }
+    .btn-assign {
+      background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      width: 100%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn-assign:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(52,152,219,0.4);
+    }
+    .slot-number {
+      font-size: 24px;
+      font-weight: 700;
+      color: #3498db;
+      text-align: center;
+      padding: 20px;
+      background: #f0f7ff;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero_area">
+    <div class="hero_bg_box">
+      <img src="/static/images/hero-bg.png" alt="">
+    </div>
+
+    <!-- header section -->
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="{% url 'healthcare:index' %}">
+            <span>
+              Orthoc Admin
+            </span>
+          </a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+            <span class=""></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'healthcare:index' %}">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'healthcare:admin_dashboard' %}">Dashboard</a>
+              </li>
+              <li class="nav-item active">
+                <a class="nav-link" href="{% url 'healthcare:manage_appointments' %}">Appointments</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'healthcare:logout' %}">Logout ({{ user.username }})</a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <!-- end header section -->
+
+    <!-- Messages section -->
+    {% if messages %}
+    <div class="container mt-3">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- assign slot section -->
+    <section class="assign_section">
+      <div class="container">
+        <div class="assign_container">
+          <div class="assign_header">
+            <h2>Assign Time Slot</h2>
+            <p>Set appointment time and slot number for patient</p>
+          </div>
+
+          <!-- Appointment Information -->
+          <div class="appointment-info">
+            <h5 class="mb-3">Appointment Details</h5>
+            <div class="info-row">
+              <span class="info-label">Patient:</span>
+              <span class="info-value">{{ appointment.patient.user.get_full_name }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Doctor:</span>
+              <span class="info-value">Dr. {{ appointment.doctor.user.get_full_name }} ({{ appointment.doctor.specialization }})</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Department:</span>
+              <span class="info-value">{{ appointment.doctor.department.name }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Requested Date:</span>
+              <span class="info-value">{{ appointment.appointment_date }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Requested Time:</span>
+              <span class="info-value">{{ appointment.appointment_time }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Symptoms:</span>
+              <span class="info-value">{{ appointment.symptoms|truncatechars:100 }}</span>
+            </div>
+          </div>
+
+          <form method="post" action="{% url 'healthcare:assign_time_slot' appointment.id %}">
+            {% csrf_token %}
+
+            <!-- Slot Number -->
+            <div class="form-group">
+              <label for="slot_number">Slot Number *</label>
+              <input type="number" class="form-control" id="slot_number" name="slot_number" 
+                     min="1" max="{{ appointment.doctor.max_appointments_per_day }}" 
+                     value="{{ appointment.slot_number|default:'' }}" required
+                     placeholder="Enter slot number (1-{{ appointment.doctor.max_appointments_per_day }})">
+            </div>
+
+            <!-- Appointment Time -->
+            <div class="form-group">
+              <label for="appointment_time">Appointment Time *</label>
+              <input type="time" class="form-control" id="appointment_time" name="appointment_time" 
+                     value="{{ appointment.appointment_time|time:'H:i' }}" required>
+              <small class="text-muted">
+                Doctor's available hours: {{ appointment.doctor.available_time_start }} - {{ appointment.doctor.available_time_end }}
+              </small>
+            </div>
+
+            <!-- Quick Time Slots -->
+            <div class="form-group">
+              <label>Quick Select Time</label>
+              <div class="time-slots">
+                <button type="button" class="time-slot-btn" onclick="setTime('09:00')">9:00 AM</button>
+                <button type="button" class="time-slot-btn" onclick="setTime('10:00')">10:00 AM</button>
+                <button type="button" class="time-slot-btn" onclick="setTime('11:00')">11:00 AM</button>
+                <button type="button" class="time-slot-btn" onclick="setTime('14:00')">2:00 PM</button>
+                <button type="button" class="time-slot-btn" onclick="setTime('15:00')">3:00 PM</button>
+                <button type="button" class="time-slot-btn" onclick="setTime('16:00')">4:00 PM</button>
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="form-group">
+              <label for="notes">Doctor's Notes</label>
+              <textarea class="form-control" id="notes" name="notes" rows="4" 
+                        placeholder="Add any notes or instructions for the patient">{{ appointment.notes }}</textarea>
+            </div>
+
+            <!-- Status Update -->
+            <div class="form-group">
+              <label>Status will be set to <span class="badge badge-success">CONFIRMED</span></label>
+            </div>
+
+            <button type="submit" class="btn-assign">Confirm & Assign Slot</button>
+          </form>
+
+          <div class="text-center mt-4">
+            <a href="{% url 'healthcare:manage_appointments' %}" class="text-muted">
+              <i class="fa fa-arrow-left"></i> Back to Appointments
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end assign slot section -->
+  </div>
+
+  <!-- footer section -->
+  <footer class="footer_section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 col-lg-3 footer_col">
+          <div class="footer_contact">
+            <h4>Reach at..</h4>
+            <div class="contact_link_box">
+              <a href="">
+                <i class="fa fa-map-marker"></i>
+                <span>123 Healthcare Ave, Medical District</span>
+              </a>
+              <a href="">
+                <i class="fa fa-phone"></i>
+                <span>Call +01 1234567890</span>
+              </a>
+              <a href="">
+                <i class="fa fa-envelope"></i>
+                <span>info@orthoc.com</span>
+              </a>
+            </div>
+          </div>
+          <div class="footer_social">
+            <a href=""><i class="fa fa-facebook"></i></a>
+            <a href=""><i class="fa fa-twitter"></i></a>
+            <a href=""><i class="fa fa-linkedin"></i></a>
+            <a href=""><i class="fa fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 footer_col">
+          <div class="footer_detail">
+            <h4>About</h4>
+            <p>Orthoc Healthcare provides quality healthcare services with easy online appointment booking and slot management system.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-2 mx-auto footer_col">
+          <div class="footer_link_box">
+            <h4>Links</h4>
+            <div class="footer_links">
+              <a href="{% url 'healthcare:index' %}">Home</a>
+              <a href="#about">About</a>
+              <a href="#departments">Departments</a>
+              <a href="#doctors">Doctors</a>
+              <a href="#contact">Contact Us</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 footer_col">
+          <h4>Newsletter</h4>
+          <form action="#">
+            {% csrf_token %}
+            <input type="email" placeholder="Enter email" />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-info">
+        <p>&copy; <span id="displayYear"></span> All Rights Reserved By Orthoc Healthcare System</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/static/js/jquery-3.4.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+  <script src="/static/js/bootstrap.js"></script>
+
+  <script>
+    // Set time from quick select
+    function setTime(time) {
+      document.getElementById('appointment_time').value = time;
+      
+      // Highlight selected button
+      document.querySelectorAll('.time-slot-btn').forEach(btn => {
+        btn.classList.remove('selected');
+      });
+      event.target.classList.add('selected');
+    }
+
+    // Validate form
+    document.querySelector('form').addEventListener('submit', function(e) {
+      var slotNumber = document.getElementById('slot_number').value;
+      var appointmentTime = document.getElementById('appointment_time').value;
+      
+      if (!slotNumber || !appointmentTime) {
+        e.preventDefault();
+        alert('Please fill in all required fields');
+      }
+    });
+
+    // Auto close alerts
+    setTimeout(function() {
+      $('.alert').alert('close');
+    }, 5000);
+  </script>
+</body>
+
+</html>

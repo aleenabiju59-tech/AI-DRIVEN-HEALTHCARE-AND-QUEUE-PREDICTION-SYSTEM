@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+  <link rel="shortcut icon" href="/static/images/favicon.png" type="">
+
+  <title> Orthoc - Doctor Dashboard </title>
+
+  <!-- bootstrap core css -->
+  <link rel="stylesheet" type="text/css" href="/static/css/bootstrap.css" />
+
+  <!-- fonts style -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- font awesome style -->
+  <link href="/static/css/font-awesome.min.css" rel="stylesheet" />
+
+  <!-- Custom styles for this template -->
+  <link href="/static/css/style.css" rel="stylesheet" />
+  <!-- responsive style -->
+  <link href="/static/css/responsive.css" rel="stylesheet" />
+
+  <style>
+    .dashboard_section {
+      padding: 40px 0;
+      background: #f8f9fa;
+      min-height: 100vh;
+    }
+    .welcome-card {
+      background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+      color: white;
+      padding: 30px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(52,152,219,0.3);
+    }
+    .stats-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    .stats-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    .stats-icon {
+      font-size: 40px;
+      color: #3498db;
+      margin-bottom: 15px;
+    }
+    .stats-number {
+      font-size: 32px;
+      font-weight: 700;
+      color: #333;
+    }
+    .stats-label {
+      color: #666;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .appointment-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      border-left: 4px solid #3498db;
+    }
+    .appointment-card.pending {
+      border-left-color: #ffc107;
+    }
+    .appointment-card.confirmed {
+      border-left-color: #28a745;
+    }
+    .appointment-card.completed {
+      border-left-color: #17a2b8;
+    }
+    .appointment-card.cancelled {
+      border-left-color: #dc3545;
+    }
+    .badge {
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-pending {
+      background: #fff3cd;
+      color: #856404;
+    }
+    .badge-confirmed {
+      background: #d4edda;
+      color: #155724;
+    }
+    .badge-completed {
+      background: #d1ecf1;
+      color: #0c5460;
+    }
+    .badge-cancelled {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    .btn-action {
+      padding: 8px 20px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-right: 10px;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+    .btn-primary {
+      background: #3498db;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #2980b9;
+      color: white;
+      text-decoration: none;
+    }
+    .btn-success {
+      background: #28a745;
+      color: white;
+    }
+    .btn-success:hover {
+      background: #218838;
+      color: white;
+      text-decoration: none;
+    }
+    .btn-info {
+      background: #17a2b8;
+      color: white;
+    }
+    .btn-info:hover {
+      background: #138496;
+      color: white;
+      text-decoration: none;
+    }
+    .sidebar {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    .sidebar-menu {
+      list-style: none;
+      padding: 0;
+    }
+    .sidebar-menu li {
+      margin-bottom: 10px;
+    }
+    .sidebar-menu a {
+      display: block;
+      padding: 12px 15px;
+      color: #333;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .sidebar-menu a:hover, .sidebar-menu a.active {
+      background: #3498db;
+      color: white;
+    }
+    .sidebar-menu i {
+      margin-right: 10px;
+      width: 20px;
+    }
+    .profile-info {
+      text-align: center;
+      padding: 20px 0;
+      border-bottom: 1px solid #e1e1e1;
+      margin-bottom: 20px;
+    }
+    .profile-icon {
+      font-size: 60px;
+      color: #3498db;
+      margin-bottom: 10px;
+    }
+    .doctor-badge {
+      display: inline-block;
+      padding: 5px 15px;
+      background: #e8f0fe;
+      color: #3498db;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .quick-action-btn {
+      background: rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: white;
+    }
+    .quick-action-btn:hover {
+      background: rgba(255,255,255,0.3);
+      transform: translateY(-3px);
+      text-decoration: none;
+      color: white;
+    }
+    .quick-action-btn i {
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero_area">
+    <div class="hero_bg_box">
+      <img src="/static/images/hero-bg.png" alt="">
+    </div>
+
+    <!-- header section -->
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="{% url 'healthcare:index' %}">
+            <span>
+              Orthoc
+            </span>
+          </a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+            <span class=""></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'healthcare:index' %}">Home</a>
+              </li>
+              <li class="nav-item active">
+                <a class="nav-link" href="{% url 'healthcare:doctor_dashboard' %}">Dashboard</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'healthcare:doctor_appointments' %}">Appointments</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'healthcare:logout' %}">Logout (Dr. {{ user.last_name }})</a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <!-- end header section -->
+
+    <!-- Messages section -->
+    {% if messages %}
+    <div class="container mt-3">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- dashboard section -->
+    <section class="dashboard_section">
+      <div class="container">
+        <div class="row">
+          <!-- Sidebar -->
+          <div class="col-md-3">
+            <div class="sidebar">
+              <div class="profile-info">
+                <div class="profile-icon">
+                  <i class="fa fa-user-md"></i>
+                </div>
+                <h5>Dr. {{ user.get_full_name }}</h5>
+                <p class="text-muted">{{ doctor.department.name }}</p>
+                <span class="doctor-badge">{{ doctor.qualification }}</span>
+              </div>
+              <ul class="sidebar-menu">
+                <li><a href="{% url 'healthcare:doctor_dashboard' %}" class="active"><i class="fa fa-dashboard"></i> Dashboard</a></li>
+                <li><a href="{% url 'healthcare:doctor_appointments' %}"><i class="fa fa-calendar"></i> Appointments</a></li>
+                <li><a href="{% url 'healthcare:doctor_profile' %}"><i class="fa fa-user"></i> Profile</a></li>
+                <!-- Add this after Appointments in the sidebar -->
+<li><a href="{% url 'healthcare:doctor_feedbacks' %}"><i class="fa fa-star"></i> Patient Feedback</a></li>
+                <li><a href="{% url 'healthcare:logout' %}"><i class="fa fa-sign-out"></i> Logout</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Main Content -->
+          <div class="col-md-9">
+            <!-- Welcome Card -->
+            <div class="welcome-card">
+              <h2>Welcome back, Dr. {{ user.last_name }}!</h2>
+              <p>Manage your appointments and patient care from your dashboard.</p>
+              <p><i class="fa fa-clock-o"></i> Today: {{ today|date:"l, F j, Y" }}</p>
+              
+              <div class="quick-actions">
+                <a href="{% url 'healthcare:doctor_appointments' %}?status=pending" class="quick-action-btn">
+                  <i class="fa fa-clock-o"></i>
+                  <span>Pending</span>
+                </a>
+                <a href="{% url 'healthcare:doctor_appointments' %}?status=confirmed" class="quick-action-btn">
+                  <i class="fa fa-check-circle"></i>
+                  <span>Confirmed</span>
+                </a>
+                <a href="{% url 'healthcare:doctor_appointments' %}" class="quick-action-btn">
+                  <i class="fa fa-calendar"></i>
+                  <span>All Appointments</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="row">
+              <div class="col-md-3">
+                <div class="stats-card">
+                  <div class="stats-icon"><i class="fa fa-calendar-check-o"></i></div>
+                  <div class="stats-number">{{ total_appointments_today }}</div>
+                  <div class="stats-label">Today's Total</div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="stats-card">
+                  <div class="stats-icon"><i class="fa fa-clock-o"></i></div>
+                  <div class="stats-number">{{ pending_today }}</div>
+                  <div class="stats-label">Pending</div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="stats-card">
+                  <div class="stats-icon"><i class="fa fa-check-circle"></i></div>
+                  <div class="stats-number">{{ confirmed_today }}</div>
+                  <div class="stats-label">Confirmed</div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="stats-card">
+                  <div class="stats-icon"><i class="fa fa-check-square"></i></div>
+                  <div class="stats-number">{{ completed_today }}</div>
+                  <div class="stats-label">Completed</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Second Row Stats -->
+            <div class="row mt-3">
+              <div class="col-md-4">
+                <div class="stats-card">
+                  <div class="stats-icon"><i class="fa fa-users"></i></div>
+                  <div class="stats-number">{{ total_patients }}</div>
+                  <div class="stats-label">Total Patients</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="stats-card">
+                  <div class="stats-icon"><i class="fa fa-calendar"></i></div>
+                  <div class="stats-number">{{ week_appointments }}</div>
+                  <div class="stats-label">This Week</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="stats-card">
+                  <div class="stats-icon"><i class="fa fa-hourglass-half"></i></div>
+                  <div class="stats-number">{{ upcoming_appointments|length }}</div>
+                  <div class="stats-label">Upcoming</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Today's Appointments -->
+            <div class="card mt-4">
+              <div class="card-header bg-white">
+                <h5 class="mb-0">Today's Appointments</h5>
+              </div>
+              <div class="card-body">
+                {% if today_appointments %}
+                  {% for appointment in today_appointments %}
+                  <div class="appointment-card {{ appointment.status }}">
+                    <div class="row">
+                      <div class="col-md-7">
+                        <h5>{{ appointment.patient.user.get_full_name }}</h5>
+                        <p><strong>Token:</strong> #{{ appointment.token_number }} | <strong>Time:</strong></p>
+                        <p><strong>Symptoms:</strong> {{ appointment.symptoms|truncatechars:50 }}</p>
+                        <span class="badge badge-{{ appointment.status }}">{{ appointment.status|title }}</span>
+                        {% if appointment.priority == 'emergency' %}
+                          <span class="badge badge-danger ml-2">🚨 Emergency</span>
+                        {% elif appointment.priority == 'urgent' %}
+                          <span class="badge badge-warning ml-2">⚠️ Urgent</span>
+                        {% endif %}
+                      </div>
+                      <div class="col-md-5 text-right">
+                        <a href="{% url 'healthcare:doctor_patient_detail' appointment.patient.id %}" class="btn-action btn-info btn-sm">
+                          <i class="fa fa-user"></i> View Patient
+                        </a>
+                        <a href="{% url 'healthcare:doctor_update_appointment' appointment.id %}" class="btn-action btn-primary btn-sm">
+                          <i class="fa fa-edit"></i> Update
+                        </a>
+                        <a href="{% url 'healthcare:doctor_live_queue' %}" class="btn-action btn-success btn-sm">
+                          <i class="fa fa-tv"></i> Live Queue
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  {% endfor %}
+                {% else %}
+                  <p class="text-muted text-center">No appointments scheduled for today.</p>
+                {% endif %}
+              </div>
+            </div>
+
+            <!-- Upcoming Appointments -->
+            <div class="card mt-4">
+              <div class="card-header bg-white">
+                <h5 class="mb-0">Upcoming Appointments (Next 7 Days)</h5>
+              </div>
+              <div class="card-body">
+                {% if upcoming_appointments %}
+                  {% for appointment in upcoming_appointments %}
+                  <div class="appointment-card {{ appointment.status }}">
+                    <div class="row">
+                      <div class="col-md-8">
+                        <h5>{{ appointment.patient.user.get_full_name }}</h5>
+                        <p><strong>Date:</strong> {{ appointment.appointment_date }} | <strong>Time:</strong> {{ appointment.appointment_time|default:"To be assigned" }}</p>
+                        <p><strong>Token:</strong> #{{ appointment.token_number }}</p>
+                        <span class="badge badge-{{ appointment.status }}">{{ appointment.status|title }}</span>
+                        {% if appointment.priority == 'emergency' %}
+                          <span class="badge badge-danger ml-2">🚨 Emergency</span>
+                        {% endif %}
+                      </div>
+                      <div class="col-md-4 text-right">
+                        <a href="{% url 'healthcare:doctor_patient_detail' appointment.patient.id %}" class="btn-action btn-info btn-sm">
+                          <i class="fa fa-eye"></i> View
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  {% endfor %}
+                {% else %}
+                  <p class="text-muted text-center">No upcoming appointments.</p>
+                {% endif %}
+              </div>
+            </div>
+
+            <!-- Doctor Information -->
+            <div class="card mt-4">
+              <div class="card-header bg-white">
+                <h5 class="mb-0">Doctor Information</h5>
+              </div>
+              <div class="card-body">
+                <table class="table table-borderless">
+                  <tr>
+                    <th width="200">Full Name</th>
+                    <td>Dr. {{ user.get_full_name }}</td>
+                  </tr>
+                  <tr>
+                    <th>Department</th>
+                    <td>{{ doctor.department.name }}</td>
+                  </tr>
+                  <tr>
+                    <th>Qualification</th>
+                    <td>{{ doctor.qualification }}</td>
+                  </tr>
+                  <tr>
+                    <th>Experience</th>
+                    <td>{{ doctor.experience }} years</td>
+                  </tr>
+                  <tr>
+                    <th>Consultation Fee</th>
+                    <td>₹{{ doctor.consultation_fee }}</td>
+                  </tr>
+                  <tr>
+                    <th>Available Days</th>
+                    <td>{{ doctor.available_days }}</td>
+                  </tr>
+                  <tr>
+                    <th>Max Appointments/Day</th>
+                    <td>{{ doctor.max_appointments_per_day }}</td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end dashboard section -->
+  </div>
+
+  <!-- footer section -->
+  <footer class="footer_section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 col-lg-3 footer_col">
+          <div class="footer_contact">
+            <h4>Reach at..</h4>
+            <div class="contact_link_box">
+              <a href="">
+                <i class="fa fa-map-marker"></i>
+                <span>123 Healthcare Ave, Medical District</span>
+              </a>
+              <a href="">
+                <i class="fa fa-phone"></i>
+                <span>Call +01 1234567890</span>
+              </a>
+              <a href="">
+                <i class="fa fa-envelope"></i>
+                <span>info@orthoc.com</span>
+              </a>
+            </div>
+          </div>
+          <div class="footer_social">
+            <a href=""><i class="fa fa-facebook"></i></a>
+            <a href=""><i class="fa fa-twitter"></i></a>
+            <a href=""><i class="fa fa-linkedin"></i></a>
+            <a href=""><i class="fa fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 footer_col">
+          <div class="footer_detail">
+            <h4>About</h4>
+            <p>Orthoc Healthcare provides quality healthcare services with easy online appointment booking and slot management system.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-2 mx-auto footer_col">
+          <div class="footer_link_box">
+            <h4>Links</h4>
+            <div class="footer_links">
+              <a href="{% url 'healthcare:index' %}">Home</a>
+              <a href="#about">About</a>
+              <a href="#departments">Departments</a>
+              <a href="#doctors">Doctors</a>
+              <a href="#contact">Contact Us</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 footer_col">
+          <h4>Newsletter</h4>
+          <form action="#">
+            {% csrf_token %}
+            <input type="email" placeholder="Enter email" />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-info">
+        <p>&copy; <span id="displayYear"></span> All Rights Reserved By Orthoc Healthcare System</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- jQery -->
+  <script src="/static/js/jquery-3.4.1.min.js"></script>
+  <!-- popper js -->
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+  <!-- bootstrap js -->
+  <script src="/static/js/bootstrap.js"></script>
+  <!-- custom js -->
+  <script src="/static/js/custom.js"></script>
+
+  <script>
+    // Auto close alerts after 5 seconds
+    setTimeout(function() {
+      $('.alert').alert('close');
+    }, 5000);
+  </script>
+</body>
+
+</html>

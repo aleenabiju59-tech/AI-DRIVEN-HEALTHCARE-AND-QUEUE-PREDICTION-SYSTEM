@@ -1,0 +1,31 @@
+{% extends 'admin/base_site.html' %}
+{% load i18n %}
+
+{% block content %}
+  <div class="container">
+    <h1>Slot Assignment Not Approved</h1>
+    <p>The slot number <strong>{{ slot_number }}</strong> on <strong>{{ appointment_date }}</strong> is already assigned for the selected doctor. The change was not saved.</p>
+
+    <h3>Conflicting Appointments</h3>
+    <ul>
+      {% for appt in conflicts %}
+        <li>Appointment ID: {{ appt.id }} — Patient: {{ appt.patient.user.get_full_name }} — Time: {{ appt.appointment_time }} — Status: {{ appt.status }}</li>
+      {% endfor %}
+    </ul>
+
+    <p>Please choose a different slot number or appointment time.</p>
+
+    {% if next_slot %}
+      <div style="margin-top:1em;padding:10px;border:1px solid #ccc;background:#f9f9f9;">
+        <strong>Suggested next available slot:</strong> {{ next_slot }}
+        <p>You can use this slot number instead.</p>
+      </div>
+    {% else %}
+      <p><em>No free slot available within doctor's capacity.</em></p>
+    {% endif %}
+
+    <p>
+      <a class="button" href="{{ request.META.HTTP_REFERER|default:'/' }}">Go Back</a>
+    </p>
+  </div>
+{% endblock %}

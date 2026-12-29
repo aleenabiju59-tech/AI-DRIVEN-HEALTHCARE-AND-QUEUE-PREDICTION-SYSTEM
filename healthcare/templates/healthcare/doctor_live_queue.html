@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Queue - Dr. {{ doctor.user.last_name }}</title>
+    <meta http-equiv="refresh" content="30"> <!-- Auto-refresh every 30 seconds -->
+    <link href="/static/css/bootstrap.css" rel="stylesheet" />
+    <link href="/static/css/font-awesome.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background: #f4f6f9;
+            font-family: 'Roboto', sans-serif;
+        }
+        .live-header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .current-card {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(46,204,113,0.3);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        .current-number {
+            font-size: 120px;
+            font-weight: 700;
+            line-height: 1;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .current-label {
+            font-size: 24px;
+            opacity: 0.9;
+        }
+        .queue-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .queue-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #ecf0f1;
+            font-size: 18px;
+        }
+        .queue-item:last-child {
+            border-bottom: none;
+        }
+        .token-number {
+            width: 80px;
+            height: 80px;
+            background: #3498db;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin-right: 20px;
+        }
+        .patient-info {
+            flex: 1;
+        }
+        .patient-name {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .wait-time {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+        .btn-action {
+            padding: 10px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            margin: 0 5px;
+        }
+        .btn-start {
+            background: #27ae60;
+        }
+        .btn-complete {
+            background: #3498db;
+        }
+        .btn-next {
+            background: #f39c12;
+        }
+        .stats-box {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .stats-number {
+            font-size: 40px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        .stats-label {
+            color: #7f8c8d;
+        }
+        .emergency-badge {
+            background: #e74c3c;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="live-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h2><i class="fa fa-hospital-o"></i> Orthoc Healthcare</h2>
+                    <p>Live Queue - Dr. {{ doctor.user.get_full_name }}</p>
+                </div>
+                <div class="col-md-6 text-right">
+                    <h3>{{ today|date:"l, F j, Y" }}</h3>
+                    <p><i class="fa fa-users"></i> {{ total_waiting }} waiting | <i class="fa fa-clock-o"></i> Auto-refresh every 30s</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Current Serving -->
+        <div class="current-card">
+            {% if current_patient %}
+                <div class="current-label">NOW SERVING</div>
+                <div class="current-number">#{{ current_patient.token_number }}</div>
+                <div class="current-label">{{ current_patient.patient.user.get_full_name }}</div>
+                <div class="mt-3">
+                    <a href="{% url 'healthcare:complete_serving' current_patient.id %}" class="btn-action btn-complete">
+                        <i class="fa fa-check"></i> Complete
+                    </a>
+                </div>
+            {% else %}
+                <div class="current-label">NO PATIENT CURRENTLY</div>
+                <div class="current-number">---</div>
+                <div class="current-label">Waiting for next patient</div>
+            {% endif %}
+        </div>
+
+        <div class="row">
+            <!-- Next in Queue -->
+            <div class="col-md-8">
+                <div class="queue-card">
+                    <h3><i class="fa fa-users"></i> Next in Queue</h3>
+                    {% if next_patients %}
+                        {% for appointment in next_patients %}
+                        <div class="queue-item">
+                            <div class="token-number">#{{ appointment.token_number }}</div>
+                            <div class="patient-info">
+                                <div class="patient-name">
+                                    {{ appointment.patient.user.get_full_name }}
+                                    {% if appointment.priority == 'emergency' %}
+                                        <span class="emergency-badge"><i class="fa fa-ambulance"></i> EMERGENCY</span>
+                                    {% endif %}
+                                </div>
+                                <div>
+                                    <i class="fa fa-clock-o"></i> {{ appointment.appointment_time }}
+                                    {% if appointment.symptoms %}
+                                        | <small>{{ appointment.symptoms|truncatechars:30 }}</small>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div>
+                                <a href="{% url 'healthcare:start_serving' appointment.id %}" class="btn-action btn-start">
+                                    <i class="fa fa-play"></i> Start
+                                </a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-muted text-center">No patients in queue</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Statistics & Completed -->
+            <div class="col-md-4">
+                <div class="stats-box mb-3">
+                    <div class="stats-number">{{ total_waiting }}</div>
+                    <div class="stats-label">Patients Waiting</div>
+                </div>
+                
+                <div class="stats-box mb-3">
+                    <div class="stats-number">{{ next_patients|length }}</div>
+                    <div class="stats-label">Next in Line</div>
+                </div>
+
+                <div class="queue-card">
+                    <h5><i class="fa fa-check-circle"></i> Recently Completed</h5>
+                    {% if completed_patients %}
+                        {% for appointment in completed_patients %}
+                        <div class="queue-item" style="padding: 10px;">
+                            <div style="width: 40px; height: 40px; background: #27ae60; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; margin-right: 10px;">
+                                {{ appointment.token_number }}
+                            </div>
+                            <div class="patient-info">
+                                <div>{{ appointment.patient.user.first_name }}</div>
+                                <small>{{ appointment.completed_at|timesince }} ago</small>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-muted">No completed patients</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Doctor Controls -->
+        <div class="queue-card mt-3 text-center">
+            <a href="{% url 'healthcare:doctor_dashboard' %}" class="btn btn-secondary">Dashboard</a>
+            <a href="{% url 'healthcare:doctor_appointments' %}" class="btn btn-info">All Appointments</a>
+        </div>
+    </div>
+
+    <script>
+        // Play sound when new patient is up
+        {% if not current_patient and next_patients %}
+            var audio = new Audio('/static/sounds/ding.mp3');
+            audio.play();
+        {% endif %}
+    </script>
+</body>
+</html>

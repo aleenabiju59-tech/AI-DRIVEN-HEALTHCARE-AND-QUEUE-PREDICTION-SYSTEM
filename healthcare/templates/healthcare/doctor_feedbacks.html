@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+{% load custom_filters %}
+<html>
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+  <link rel="shortcut icon" href="/static/images/favicon.png" type="">
+
+  <title> Orthoc - Patient Feedback </title>
+
+  <!-- bootstrap core css -->
+  <link rel="stylesheet" type="text/css" href="/static/css/bootstrap.css" />
+
+  <!-- fonts style -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- font awesome style -->
+  <link href="/static/css/font-awesome.min.css" rel="stylesheet" />
+
+  <!-- DataTables -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap4.min.css">
+
+  <!-- Custom styles for this template -->
+  <link href="/static/css/style.css" rel="stylesheet" />
+  <!-- responsive style -->
+  <link href="/static/css/responsive.css" rel="stylesheet" />
+
+  <style>
+    .feedback_section {
+      padding: 40px 0;
+      background: #f8f9fa;
+      min-height: 100vh;
+    }
+    .feedback_container {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #ecf0f1;
+    }
+    .page-header h2 {
+      color: #2c3e50;
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .rating-summary {
+      background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+      color: white;
+      padding: 25px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+    }
+    .rating-stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      flex-wrap: wrap;
+    }
+    .rating-stat {
+      text-align: center;
+    }
+    .rating-number {
+      font-size: 48px;
+      font-weight: 700;
+    }
+    .rating-label {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    .rating-stars {
+      color: #ffc107;
+      font-size: 24px;
+    }
+    .feedback-card {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-left: 4px solid #3498db;
+      transition: all 0.3s ease;
+    }
+    .feedback-card:hover {
+      transform: translateX(5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .feedback-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .patient-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+    .feedback-rating {
+      color: #ffc107;
+      font-size: 18px;
+    }
+    .feedback-date {
+      color: #7f8c8d;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .feedback-comment {
+      color: #34495e;
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 10px;
+      padding: 15px;
+      background: white;
+      border-radius: 8px;
+      border: 1px solid #e1e1e1;
+    }
+    .anonymous-badge {
+      background: #95a5a6;
+      color: white;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 11px;
+      display: inline-block;
+      margin-left: 10px;
+    }
+    .sidebar {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    .sidebar-menu {
+      list-style: none;
+      padding: 0;
+    }
+    .sidebar-menu li {
+      margin-bottom: 10px;
+    }
+    .sidebar-menu a {
+      display: block;
+      padding: 12px 15px;
+      color: #2c3e50;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .sidebar-menu a:hover, .sidebar-menu a.active {
+      background: #3498db;
+      color: white;
+    }
+    .sidebar-menu i {
+      margin-right: 10px;
+      width: 20px;
+    }
+    .profile-info {
+      text-align: center;
+      padding: 20px 0;
+      border-bottom: 1px solid #e1e1e1;
+      margin-bottom: 20px;
+    }
+    .profile-icon {
+      font-size: 60px;
+      color: #3498db;
+      margin-bottom: 10px;
+    }
+    .rating-distribution {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+    }
+    .rating-bar {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .rating-bar-label {
+      width: 60px;
+      color: white;
+      font-weight: 500;
+    }
+    .rating-bar-progress {
+      flex: 1;
+      height: 12px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 6px;
+      margin: 0 15px;
+      overflow: hidden;
+    }
+    .rating-bar-fill {
+      height: 100%;
+      background: #ffc107;
+      border-radius: 6px;
+      transition: width 0.3s ease;
+    }
+    .rating-bar-count {
+      width: 40px;
+      color: white;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .no-feedback {
+      text-align: center;
+      padding: 50px;
+      color: #666;
+    }
+    .no-feedback i {
+      font-size: 60px;
+      color: #ddd;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero_area">
+    <div class="hero_bg_box">
+      <img src="/static/images/hero-bg.png" alt="">
+    </div>
+
+    <!-- header section -->
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="{% url 'healthcare:index' %}">
+            <span>
+              Orthoc
+            </span>
+          </a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+            <span class=""></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'healthcare:index' %}">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'healthcare:doctor_dashboard' %}">Dashboard</a>
+              </li>
+              <li class="nav-item active">
+                <a class="nav-link" href="{% url 'healthcare:doctor_feedbacks' %}">Feedback</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'healthcare:doctor_profile' %}">Profile</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'healthcare:logout' %}">Logout (Dr. {{ user.last_name }})</a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <!-- end header section -->
+
+    <!-- Messages section -->
+    {% if messages %}
+    <div class="container mt-3">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- feedback section -->
+    <section class="feedback_section">
+      <div class="container">
+        <div class="row">
+          <!-- Sidebar -->
+          <div class="col-md-3">
+            <div class="sidebar">
+              <div class="profile-info">
+                <div class="profile-icon">
+                  <i class="fa fa-user-md"></i>
+                </div>
+                <h5>Dr. {{ user.get_full_name }}</h5>
+                <p class="text-muted">{{ doctor.department.name }}</p>
+              </div>
+              <ul class="sidebar-menu">
+                <li><a href="{% url 'healthcare:doctor_dashboard' %}"><i class="fa fa-dashboard"></i> Dashboard</a></li>
+                <li><a href="{% url 'healthcare:doctor_appointments' %}"><i class="fa fa-calendar"></i> Appointments</a></li>
+                <li><a href="{% url 'healthcare:doctor_patients' %}"><i class="fa fa-users"></i> My Patients</a></li>
+                <li><a href="{% url 'healthcare:doctor_feedbacks' %}" class="active"><i class="fa fa-star"></i> Patient Feedback</a></li>
+                <li><a href="{% url 'healthcare:doctor_profile' %}"><i class="fa fa-user"></i> Profile</a></li>
+                <li><a href="{% url 'healthcare:logout' %}"><i class="fa fa-sign-out"></i> Logout</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Main Content -->
+          <div class="col-md-9">
+            <div class="feedback_container">
+              <div class="page-header">
+                <h2>Patient Feedback</h2>
+                <div>
+                  <span class="badge badge-info">Total: {{ total_feedbacks }}</span>
+                  <span class="badge badge-success">Recent (30d): {{ recent_feedbacks }}</span>
+                </div>
+              </div>
+
+              <!-- Rating Summary -->
+              {% if total_feedbacks > 0 %}
+              <div class="rating-summary">
+                <div class="rating-stats">
+                  <div class="rating-stat">
+                    <div class="rating-number">{{ avg_rating }}</div>
+                    <div class="rating-label">Average Rating</div>
+                    <div class="rating-stars">
+                      {% with full_stars=avg_rating|floatformat:0 %}
+                        {% for i in "12345"|make_list %}
+                          {% if forloop.counter <= full_stars %}
+                            ★
+                          {% else %}
+                            ☆
+                          {% endif %}
+                        {% endfor %}
+                      {% endwith %}
+                    </div>
+                  </div>
+                  <div class="rating-stat">
+                    <div class="rating-number">{{ total_feedbacks }}</div>
+                    <div class="rating-label">Total Feedbacks</div>
+                  </div>
+                  <div class="rating-stat">
+                    <div class="rating-number">{{ recent_feedbacks }}</div>
+                    <div class="rating-label">Last 30 Days</div>
+                  </div>
+                </div>
+
+                <!-- Rating Distribution -->
+                <div class="rating-distribution">
+                  {% for rating in "54321"|make_list %}
+                    {% with count=rating_distribution|get_item:rating %}
+                      {% if count > 0 %}
+                      <div class="rating-bar">
+                        <div class="rating-bar-label">{{ rating }} ★</div>
+                        <div class="rating-bar-progress">
+                          <div class="rating-bar-fill" style="width: {% widthratio count total_feedbacks 100 %}%"></div>
+                        </div>
+                        <div class="rating-bar-count">{{ count }}</div>
+                      </div>
+                      {% endif %}
+                    {% endwith %}
+                  {% endfor %}
+                </div>
+              </div>
+              {% endif %}
+
+              <!-- Feedback List -->
+              <h5 class="mb-3">Recent Feedback</h5>
+              
+              {% if feedbacks %}
+                <div class="table-responsive">
+                  <table id="feedbacksTable" class="table table-striped table-bordered">
+                    <thead>
+                      <tr>
+                        <th>Patient</th>
+                        <th>Rating</th>
+                        <th>Feedback</th>
+                        <th>Date</th>
+                        <th>Appointment</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for feedback in feedbacks %}
+                      <tr>
+                        <td>
+                          {% if feedback.is_anonymous %}
+                            <span class="anonymous-badge">Anonymous Patient</span>
+                          {% else %}
+                            <strong>{{ feedback.patient.user.get_full_name }}</strong>
+                          {% endif %}
+                        </td>
+                        <td>
+                          <span class="feedback-rating">
+                            {% for i in "12345"|make_list %}
+                              {% if forloop.counter <= feedback.rating %}
+                                ★
+                              {% else %}
+                                ☆
+                              {% endif %}
+                            {% endfor %}
+                          </span>
+                          <br>
+                          <small class="text-muted">({{ feedback.rating }}/5)</small>
+                        </td>
+                        <td>
+                          <div class="feedback-comment-preview">
+                            {{ feedback.comment|truncatechars:150 }}
+                            {% if feedback.comment|length > 150 %}
+                              <a href="#" onclick="showFullFeedback({{ forloop.counter0 }})" class="text-primary">Read more</a>
+                            {% endif %}
+                          </div>
+                        </td>
+                        <td>{{ feedback.created_at|date:"M d, Y" }}</td>
+                        <td>
+                          {% if feedback.appointment %}
+                            <span class="badge badge-info">#{{ feedback.appointment.token_number }}</span><br>
+                            <small>{{ feedback.appointment.appointment_date }}</small>
+                          {% else %}
+                            <span class="badge badge-secondary">N/A</span>
+                          {% endif %}
+                        </td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              {% else %}
+                <div class="no-feedback">
+                  <i class="fa fa-star-o"></i>
+                  <h4>No Feedback Yet</h4>
+                  <p>You haven't received any feedback from patients yet.</p>
+                  <p class="text-muted">Feedback will appear here after patients complete their appointments and submit reviews.</p>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end feedback section -->
+  </div>
+
+  <!-- Feedback Detail Modal -->
+  <div class="modal fade" id="feedbackModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Full Feedback</h5>
+          <button type="button" class="close" data-dismiss="modal">
+            <span>&times;</span>
+          </button>
+        </div>
+        <div class="modal-body" id="feedbackDetailContent">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer section -->
+  <footer class="footer_section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 col-lg-3 footer_col">
+          <div class="footer_contact">
+            <h4>Reach at..</h4>
+            <div class="contact_link_box">
+              <a href="">
+                <i class="fa fa-map-marker"></i>
+                <span>123 Healthcare Ave, Medical District</span>
+              </a>
+              <a href="">
+                <i class="fa fa-phone"></i>
+                <span>Call +01 1234567890</span>
+              </a>
+              <a href="">
+                <i class="fa fa-envelope"></i>
+                <span>info@orthoc.com</span>
+              </a>
+            </div>
+          </div>
+          <div class="footer_social">
+            <a href=""><i class="fa fa-facebook"></i></a>
+            <a href=""><i class="fa fa-twitter"></i></a>
+            <a href=""><i class="fa fa-linkedin"></i></a>
+            <a href=""><i class="fa fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 footer_col">
+          <div class="footer_detail">
+            <h4>About</h4>
+            <p>Orthoc Healthcare provides quality healthcare services with easy online appointment booking and slot management system.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-2 mx-auto footer_col">
+          <div class="footer_link_box">
+            <h4>Links</h4>
+            <div class="footer_links">
+              <a href="{% url 'healthcare:index' %}">Home</a>
+              <a href="#about">About</a>
+              <a href="#departments">Departments</a>
+              <a href="#doctors">Doctors</a>
+              <a href="#contact">Contact Us</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 footer_col">
+          <h4>Newsletter</h4>
+          <form action="#">
+            {% csrf_token %}
+            <input type="email" placeholder="Enter email" />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-info">
+        <p>&copy; <span id="displayYear"></span> All Rights Reserved By Orthoc Healthcare System</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/static/js/jquery-3.4.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+  <script src="/static/js/bootstrap.js"></script>
+  
+  <!-- DataTables -->
+  <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap4.min.js"></script>
+
+  <script>
+    $(document).ready(function() {
+      $('#feedbacksTable').DataTable({
+        "pageLength": 10,
+        "order": [[3, "desc"]],
+        "language": {
+          "search": "Search:",
+          "lengthMenu": "Show _MENU_ entries",
+          "info": "Showing _START_ to _END_ of _TOTAL_ feedbacks"
+        }
+      });
+    });
+
+    // Store feedback data for modal
+    var feedbackData = [
+      {% for feedback in feedbacks %}
+      {
+        patient: "{% if feedback.is_anonymous %}Anonymous Patient{% else %}{{ feedback.patient.user.get_full_name }}{% endif %}",
+        rating: {{ feedback.rating }},
+        comment: `{{ feedback.comment|escapejs }}`,
+        date: "{{ feedback.created_at|date:'M d, Y' }}",
+        doctor: "Dr. {{ feedback.doctor.user.get_full_name }}"
+      }{% if not forloop.last %},{% endif %}
+      {% endfor %}
+    ];
+
+    // Show full feedback in modal
+    function showFullFeedback(index) {
+      var fb = feedbackData[index];
+      var stars = '';
+      for(var i=1; i<=5; i++) {
+        stars += i <= fb.rating ? '★' : '☆';
+      }
+      
+      $('#feedbackDetailContent').html(`
+        <div class="feedback-detail">
+          <h5>${fb.patient}</h5>
+          <p><strong>Rating:</strong> ${stars} (${fb.rating}/5)</p>
+          <p><strong>Date:</strong> ${fb.date}</p>
+          <p><strong>Full Feedback:</strong></p>
+          <div class="p-3 bg-light" style="border-radius: 5px; white-space: pre-wrap;">
+            ${fb.comment}
+          </div>
+        </div>
+      `);
+      $('#feedbackModal').modal('show');
+    }
+
+    // Auto close alerts
+    setTimeout(function() {
+      $('.alert').alert('close');
+    }, 5000);
+  </script>
+</body>
+
+</html>

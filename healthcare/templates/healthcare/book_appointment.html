@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <link rel="shortcut icon" href="/static/images/favicon.png" type="">
+
+  <title> Orthoc - Book Appointment </title>
+
+  <link rel="stylesheet" type="text/css" href="/static/css/bootstrap.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="/static/css/font-awesome.min.css" rel="stylesheet" />
+  <link href="/static/css/style.css" rel="stylesheet" />
+  <link href="/static/css/responsive.css" rel="stylesheet" />
+
+  <style>
+    .dashboard_section {
+      padding: 40px 0;
+      background: #f8f9fa;
+      min-height: 100vh;
+    }
+    .welcome-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(102,126,234,0.3);
+    }
+    .sidebar {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    .sidebar-menu {
+      list-style: none;
+      padding: 0;
+    }
+    .sidebar-menu li {
+      margin-bottom: 10px;
+    }
+    .sidebar-menu a {
+      display: block;
+      padding: 12px 15px;
+      color: #333;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .sidebar-menu a:hover, .sidebar-menu a.active {
+      background: #667eea;
+      color: white;
+    }
+    .sidebar-menu i {
+      margin-right: 10px;
+      width: 20px;
+    }
+    #doctor-schedule {
+    animation: fadeIn 0.4s ease;
+}
+
+#doctor-schedule .p-3 {
+    border-left: 4px solid #667eea !important;
+    background-color: #f0f4ff !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.time-val {
+    font-weight: 700;
+    color: #333;
+}
+    .profile-info {
+      text-align: center;
+      padding: 20px 0;
+      border-bottom: 1px solid #e1e1e1;
+      margin-bottom: 20px;
+    }
+    .profile-icon {
+      font-size: 60px;
+      color: #667eea;
+      margin-bottom: 10px;
+    }
+    .booking-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    .form-group label {
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 8px;
+    }
+    
+    /* Improved Dropdown Styling */
+    .select-wrapper {
+      position: relative;
+      display: block;
+      width: 100%;
+    }
+    .custom-select-box {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-color: #fff !important;
+      padding-right: 40px !important;
+      cursor: pointer;
+      border: 2px solid #e1e1e1;
+      height: auto !important;
+      padding: 12px 15px;
+    }
+    .select-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #667eea;
+      pointer-events: none;
+      font-size: 14px;
+    }
+    .form-control:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+      outline: none;
+    }
+
+    .btn-book {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      width: 100%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn-book:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(102,126,234,0.4);
+      color: white;
+    }
+    .info-text {
+      background: #e8f0fe;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-size: 14px;
+      border-left: 4px solid #667eea;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero_area">
+    <div class="hero_bg_box">
+      <img src="/static/images/hero-bg.png" alt="">
+    </div>
+
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="{% url 'healthcare:index' %}">
+            <span>Orthoc</span>
+          </a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+            <span></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item"><a class="nav-link" href="{% url 'healthcare:index' %}">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="{% url 'healthcare:user_dashboard' %}">Dashboard</a></li>
+              <li class="nav-item active"><a class="nav-link" href="{% url 'healthcare:book_appointment' %}">Book Appointment</a></li>
+              <li class="nav-item"><a class="nav-link" href="{% url 'healthcare:profile' %}">Profile</a></li>
+              <li class="nav-item"><a class="nav-link" href="{% url 'healthcare:logout' %}">Logout ({{ user.username }})</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    {% if messages %}
+    <div class="container mt-3">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <section class="dashboard_section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-3">
+            <div class="sidebar">
+              <div class="profile-info">
+                <div class="profile-icon"><i class="fa fa-user-circle"></i></div>
+                <h5>{{ user.get_full_name|default:user.username }}</h5>
+                <p class="text-muted small">{{ patient.phone|default:"Phone not set" }}</p>
+              </div>
+              <ul class="sidebar-menu">
+                <li><a href="{% url 'healthcare:user_dashboard' %}"><i class="fa fa-dashboard"></i> Dashboard</a></li>
+                <li><a href="{% url 'healthcare:book_appointment' %}" class="active"><i class="fa fa-calendar-plus-o"></i> Book Appointment</a></li>
+                <li><a href="{% url 'healthcare:my_appointments' %}"><i class="fa fa-list"></i> My Appointments</a></li>
+                <li><a href="{% url 'healthcare:profile' %}"><i class="fa fa-user"></i> Profile</a></li>
+                <li><a href="{% url 'healthcare:logout' %}"><i class="fa fa-sign-out"></i> Logout</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-md-9">
+            <div class="welcome-card">
+              <h2>Schedule a Consultation</h2>
+              <p>Quickly book your appointment with our specialized medical professionals.</p>
+            </div>
+
+            <div class="booking-card">
+              <form method="post" action="{% url 'healthcare:book_appointment' %}">
+                {% csrf_token %}
+                
+  <label for="doctor">Select Specialist</label>
+  <div class="select-wrapper">
+    <select class="form-control custom-select-box" id="doctor" name="doctor" onchange="updateSchedule()" required>
+      <option value="" disabled selected>Choose a doctor...</option>
+      {% for doctor in doctors %}
+      <option value="{{ doctor.id }}" 
+              data-start1="{{ doctor.consul_start1|time:'H:i' }}" 
+              data-end1="{{ doctor.consul_end1|time:'H:i' }}"
+              data-start2="{{ doctor.consul_start2|time:'H:i' }}" 
+              data-end2="{{ doctor.consul_end2|time:'H:i' }}"
+              data-days="{{ doctor.available_days }}">
+        Dr. {{ doctor.user.get_full_name }} — {{ doctor.department.name }}
+      </option>
+      {% endfor %}
+    </select>
+    <i class="fa fa-chevron-down select-icon"></i>
+  </div>
+</div>
+
+<div id="doctor-schedule" style="display: none;" class="mb-4">
+    <div class="p-3 border rounded bg-light">
+        <h6 class="text-primary mb-2"><i class="fa fa-calendar"></i> Consultation Hours:</h6>
+        <div class="row small">
+            <div class="col-6 border-right" id="shift1-display">
+                <strong>Shift 1:</strong> <span class="time-val">--</span>
+            </div>
+            <div class="col-6" id="shift2-display">
+                <strong>Shift 2:</strong> <span class="time-val">--</span>
+            </div>
+        </div>
+        <div class="mt-2 small text-muted">
+            <i class="fa fa-check-circle-o"></i> Available on: <span id="days-display">--</span>
+        </div>
+    </div>
+</div>
+
+                <div class="form-row">
+                  <div class="form-group col-md-6">
+                    <label for="appointment_date">Appointment Date</label>
+                    <input type="date" class="form-control" id="appointment_date" name="appointment_date" 
+                           min="{{ today|date:'Y-m-d' }}" required>
+                  </div>
+                
+           
+                </div>
+
+                <div class="form-group">
+                  <label for="symptoms">Symptoms / Reason for Visit</label>
+                  <textarea class="form-control" id="symptoms" name="symptoms" rows="4" 
+                            placeholder="Describe your health concern..." required></textarea>
+                </div>
+
+                <div class="info-text">
+                  <i class="fa fa-info-circle"></i>
+                  <strong>Note:</strong> Appointments are subject to availability. Please arrive 10 minutes before your scheduled slot.
+                </div>
+
+                <button type="submit" class="btn-book mt-4">
+                  <i class="fa fa-calendar-check-o"></i> Confirm Booking
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer_section">
+    <div class="container">
+      <div class="footer-info">
+        <p>&copy; <span id="displayYear"></span> All Rights Reserved By Orthoc Healthcare System</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/jquery-3.4.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+  <script src="/static/js/bootstrap.js"></script>
+  <script src="/static/js/custom.js"></script>
+
+  <script>
+    // Auto close alerts
+    setTimeout(function() {
+      $('.alert').alert('close');
+    }, 5000);
+
+    // Set min date to today's date
+    const dateField = document.getElementById('appointment_date');
+    if (dateField) {
+      const today = new Date().toISOString().split('T')[0];
+      dateField.setAttribute('min', today);
+    }
+    function updateSchedule() {
+    const select = document.getElementById('doctor');
+    const scheduleDiv = document.getElementById('doctor-schedule');
+    const selectedOption = select.options[select.selectedIndex];
+
+    if (!selectedOption.value) {
+        scheduleDiv.style.display = 'none';
+        return;
+    }
+
+    // Extract data from attributes
+    const start1 = selectedOption.getAttribute('data-start1');
+    const end1 = selectedOption.getAttribute('data-end1');
+    const start2 = selectedOption.getAttribute('data-start2');
+    const end2 = selectedOption.getAttribute('data-end2');
+    const days = selectedOption.getAttribute('data-days');
+
+    // Update Shift 1 Display
+    const shift1Span = document.querySelector('#shift1-display .time-val');
+    if (start1 && end1 && start1 !== "None") {
+        shift1Span.innerHTML = `<i class="fa fa-sun-o text-warning"></i> ${start1} - ${end1}`;
+    } else {
+        shift1Span.innerText = "Not Available";
+    }
+
+    // Update Shift 2 Display
+    const shift2Span = document.querySelector('#shift2-display .time-val');
+    if (start2 && end2 && start2 !== "None") {
+        shift2Span.innerHTML = `<i class="fa fa-moon-o text-primary"></i> ${start2} - ${end2}`;
+    } else {
+        shift2Span.innerText = "Not Available";
+    }
+
+    // Update Days Display
+    const daysSpan = document.getElementById('days-display');
+    daysSpan.innerText = days ? days : "Check with hospital";
+
+    // Show the schedule div
+    scheduleDiv.style.display = 'block';
+}
+  </script>
+</body>
+</html>
